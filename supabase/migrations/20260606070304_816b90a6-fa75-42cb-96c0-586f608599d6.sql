@@ -1,0 +1,2 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'active' CHECK (status IN ('active','inactive'));
+CREATE INDEX IF NOT EXISTS products_user_status_idx ON public.products(user_id, status);
